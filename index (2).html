@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panier Perdu – Récupère les paniers abandonnés de ta boutique Shopify</title>
+<meta name="description" content="Près de 7 paniers sur 10 sont abandonnés. Panier Perdu relance tes clients par e-mail, à ta place, pour 29 €/mois. Accès anticipé, remboursé si tu n’es pas satisfait.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Panier Perdu – Récupère les paniers abandonnés de ta boutique">
+<meta property="og:description" content="Deux e-mails de relance, automatiques, pour 29 €/mois. Remboursé si tu n’es pas satisfait.">
+<!-- Image d’aperçu : ajouter plus tard une image 1200x630 et décommenter la ligne suivante -->
+<!-- <meta property="og:image" content="https://TON-SITE.vercel.app/apercu.png"> -->
+<meta name="theme-color" content="#0F1B33">
+<style>
+:root{
+  --ink:#0F1B33;
+  --ink-soft:#44506A;
+  --paper:#F3F4F1;
+  --white:#FFFFFF;
+  --accent:#C2410C;
+  --accent-dark:#9A3412;
+  --line:#D5D9D2;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:1.0625rem;line-height:1.55;
+  padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));
+}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:2.25rem;font-weight:800}
+h2{font-size:1.65rem;font-weight:700;margin-bottom:1rem}
+h3{font-size:1.15rem;font-weight:700;margin-bottom:.25rem}
+p{margin:0 0 1rem}
+a{color:inherit}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.2rem;text-decoration:none}
+section{padding:2.5rem 0;border-bottom:1px solid var(--line)}
+.hero{padding-top:2rem}
+.lead{font-size:1.2rem;color:var(--ink-soft);margin:1rem 0 1.5rem}
+.btn{
+  display:block;width:100%;text-align:center;text-decoration:none;
+  background:var(--accent);color:var(--white);font-weight:700;font-size:1.1rem;
+  padding:1rem 1.25rem;border-radius:6px;min-height:3.25rem;border:0;
+}
+.btn:hover{background:var(--accent-dark)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:.95rem;color:var(--ink-soft);margin:.6rem 0 0;text-align:center}
+.pain{background:var(--ink);color:var(--white);border-bottom:0}
+.pain p{color:#D6DBE6}
+.pain strong{color:var(--white)}
+.example{border-left:4px solid var(--accent);padding:.25rem 0 .25rem 1rem;margin:1.25rem 0 0}
+.benefits{list-style:none;margin:0;padding:0}
+.benefits li{padding:1rem 0;border-top:1px solid var(--line)}
+.benefits li:first-child{border-top:0;padding-top:0}
+.price{font-family:var(--serif);font-size:3rem;font-weight:800;line-height:1}
+.price small{font-family:var(--sans);font-size:1rem;font-weight:400;color:var(--ink-soft)}
+.offer{background:var(--white);border:2px solid var(--ink);border-radius:8px;padding:1.5rem}
+.offer ul{margin:1rem 0;padding-left:1.25rem}
+.offer li{margin-bottom:.4rem}
+.guarantee{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1rem;margin:1.25rem 0;font-size:.98rem}
+details{border-top:1px solid var(--line);padding:1rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer;min-height:2.75rem;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+details p{margin:.5rem 0 0;color:var(--ink-soft)}
+footer{padding:2rem 0;font-size:.92rem;color:var(--ink-soft)}
+footer a{margin-right:1rem}
+.sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:10;
+  background:var(--paper);border-top:1px solid var(--line);
+  padding:.75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom,0px));
+}
+.sticky .btn{max-width:40rem;margin:0 auto}
+@media (min-width:48rem){
+  h1{font-size:3rem}
+  h2{font-size:2rem}
+  .btn{display:inline-block;width:auto;min-width:18rem}
+  .note{text-align:left}
+  .sticky{display:none}
+  body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><a class="brand" href="/">Panier Perdu</a></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Récupère les paniers abandonnés de ta boutique, sans y penser.</h1>
+      <p class="lead">Deux e-mails de relance, envoyés au bon moment, avec le nom du produit oublié. 29 € par mois, relances illimitées.</p>
+      <a class="btn" href="/commencer.html">Commencer</a>
+      <p class="note">Sans engagement, résiliable à tout moment.</p>
+    </div>
+  </section>
+
+  <section class="pain">
+    <div class="wrap">
+      <h2>Ce que ça te coûte aujourd’hui</h2>
+      <p>Près de <strong>7 paniers sur 10</strong> sont remplis puis abandonnés (étude Baymard Institute). Ces visiteurs voulaient acheter. Ils ont juste été interrompus.</p>
+      <p>Les gros outils de relance sont vendus au volume et coûtent trop cher pour une boutique qui fait quelques dizaines de commandes par mois. Résultat : personne ne relance, et l’argent reste sur la table.</p>
+      <div class="example">
+        <p><strong>Exemple chiffré</strong> (à adapter à ta boutique) : 20 paniers abandonnés par mois à 60 €. Si seulement 1 sur 10 revient après relance, ça fait <strong>120 € récupérés</strong>. Panier Perdu coûte 29 €.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Ce que fait Panier Perdu</h2>
+      <ul class="benefits">
+        <li><h3>Tu branches ta boutique Shopify une fois</h3><p>Panier Perdu lit les paniers abandonnés tout seul. Tu n’as rien à surveiller.</p></li>
+        <li><h3>Deux relances, espacées et personnalisées</h3><p>Un premier rappel le lendemain, un second quelques jours après, avec le produit que ton client avait choisi.</p></li>
+        <li><h3>Tu vois ce que ça te rapporte, en euros</h3><p>Un compteur affiche le chiffre d’affaires récupéré. Tu juges sur des chiffres, pas sur une impression.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="offre">
+    <div class="wrap">
+      <h2>Accès anticipé</h2>
+      <div class="offer">
+        <div class="price">29 €<small> / mois</small></div>
+        <p style="margin:.4rem 0 0;color:var(--ink-soft)">soit moins de 1 € par jour, par boutique.</p>
+        <ul>
+          <li>Relances illimitées</li>
+          <li>Séquence de deux e-mails</li>
+          <li>Code de réduction facultatif sur la seconde</li>
+          <li>Compteur du chiffre d’affaires récupéré</li>
+        </ul>
+        <div class="guarantee">
+          <strong>Satisfait ou remboursé à 100 %.</strong>
+          L’accès s’ouvre dans les 30 jours qui suivent ton paiement. Si ce n’est pas le cas, ou si tu n’es pas satisfait dans les 30 jours après l’ouverture, écris-nous à
+          <a href="mailto:danielrubenmuya@gmail.com">danielrubenmuya@gmail.com</a>
+          et tu es remboursé sous 5 jours ouvrés, sans justification.
+        </div>
+        <a class="btn" href="/commencer.html">Commencer</a>
+        <p class="note">Sans engagement, résiliable à tout moment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>Est-ce que ça marche pour ma boutique ?</summary>
+        <p>Panier Perdu est conçu pour les boutiques Shopify qui font quelques dizaines de commandes par mois. WooCommerce viendra ensuite.</p>
+      </details>
+      <details>
+        <summary>Combien de temps ça me prend ?</summary>
+        <p>Quelques minutes pour brancher ta boutique et relire tes deux e-mails. Ensuite, tout tourne sans toi.</p>
+      </details>
+      <details>
+        <summary>Et si je veux arrêter ?</summary>
+        <p>Tu résilies quand tu veux, sans engagement. Et tu es remboursé selon la garantie ci-dessus.</p>
+      </details>
+      <details>
+        <summary>À quoi sert exactement ce que je paie ?</summary>
+        <p>À l’envoi de tes deux relances pour chaque panier abandonné, et au suivi de ce qu’elles te rapportent. Tu paies l’accès anticipé à ce prix de lancement, tout de suite, et l’accès s’ouvre sous 30 jours.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="/mentions-legales.html">Mentions légales</a>
+      <a href="/cgv.html">CGV</a>
+      <a href="/confidentialite.html">Confidentialité</a>
+    </p>
+    <p>Panier Perdu </p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn" href="/commencer.html">Commencer</a>
+</div>
+
+</body>
+</html>

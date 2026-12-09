@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcule ce que te coûtent tes paniers abandonnés – Panier Perdu</title>
+<meta name="description" content="Trois questions, une estimation chiffrée et ta première relance prête à envoyer. Gratuit.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Calcule ce que te coûtent tes paniers abandonnés">
+<meta property="og:description" content="Trois questions, une estimation en euros et ta première relance prête à envoyer. Gratuit.">
+<meta name="theme-color" content="#0F1B33">
+<style>
+:root{--ink:#0F1B33;--ink-soft:#44506A;--paper:#F3F4F1;--white:#fff;--accent:#C2410C;--accent-dark:#9A3412;--line:#D5D9D2;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.55}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.25rem}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--ink)}
+main{padding:1.5rem 0 3rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;letter-spacing:-.01em;margin:0}
+h1{font-size:1.8rem;margin-bottom:1.25rem}h2{font-size:1.5rem;margin-bottom:.75rem}h3{font-size:1.1rem;margin-bottom:.25rem}
+h1:focus{outline:none}
+p{margin:0 0 1rem}
+a{color:var(--accent)}
+.progress{height:6px;background:var(--line);border-radius:3px;margin:0 0 .5rem;overflow:hidden}
+.progress>div{height:100%;background:var(--accent);width:0}
+.step{font-size:.95rem;color:var(--ink-soft);margin-bottom:1.25rem}
+.choices{display:grid;gap:.75rem}
+.choice,.btn{font:inherit;cursor:pointer;display:block;width:100%;text-align:center;text-decoration:none;border-radius:6px;min-height:3.25rem;padding:.9rem 1.1rem}
+.choice{background:var(--white);color:var(--ink);border:2px solid var(--ink);text-align:left;font-weight:600}
+.choice:hover{background:var(--ink);color:var(--white)}
+.btn{background:var(--accent);color:var(--white);border:0;font-weight:700;font-size:1.1rem}
+.btn:hover{background:var(--accent-dark)}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:1rem}
+button:focus-visible,a:focus-visible,.choice:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.back{background:none;border:0;font:inherit;color:var(--ink-soft);text-decoration:underline;cursor:pointer;padding:.75rem 0;min-height:2.75rem}
+.big{font-family:var(--serif);font-size:2.4rem;font-weight:800;line-height:1.05;margin:.25rem 0 .5rem}
+.card{background:var(--white);border:2px solid var(--ink);border-radius:8px;padding:1.25rem;margin:1.25rem 0}
+.small{font-size:.9rem;color:var(--ink-soft)}
+.note{font-size:.95rem;color:var(--ink-soft);text-align:center;margin:.6rem 0 0}
+.mail{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1rem;font-size:.98rem;margin:.75rem 0}
+.locked{position:relative;border:2px dashed var(--ink-soft);border-radius:8px;padding:1rem;margin:1.25rem 0;background:var(--white)}
+.locked .blur{filter:blur(5px);user-select:none;pointer-events:none;color:var(--ink-soft)}
+.lockbadge{display:inline-block;font-weight:700;border:2px solid var(--ink);border-radius:4px;padding:.1rem .5rem;margin-bottom:.5rem;font-size:.9rem}
+.guarantee{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:1rem;margin:1rem 0;font-size:.98rem}
+.offer ul{margin:.75rem 0;padding-left:1.25rem}.offer li{margin-bottom:.35rem}
+details{border-top:1px solid var(--line);padding:.75rem 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer;min-height:2.75rem;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+details p{color:var(--ink-soft);margin:.25rem 0 .5rem}
+footer{padding:1.5rem 0 2rem;font-size:.92rem;color:var(--ink-soft)}footer a{margin-right:1rem;color:var(--ink-soft)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:.75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom,0px))}
+.sticky .btn{max-width:40rem;margin:0 auto}
+.sticky p{max-width:40rem;margin:.4rem auto 0}
+@media (min-width:48rem){h1{font-size:2.3rem}.sticky{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">Panier Perdu</a></div></header>
+<main><div class="wrap">
+
+<div id="bar" hidden>
+  <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><div id="barfill"></div></div>
+  <p class="step" id="steptxt"></p>
+</div>
+
+<section id="s-q" hidden>
+  <h1 id="qtitle" tabindex="-1"></h1>
+  <div class="choices" id="qchoices"></div>
+  <button class="back" id="qback" type="button">Retour</button>
+</section>
+
+<section id="s-res" hidden>
+  <h1 tabindex="-1">Voilà ce que ça te coûte aujourd’hui.</h1>
+  <p id="r-intro"></p>
+  <div class="card">
+    <p class="small" style="margin:0">Chiffre d’affaires qui reste sur la table, par mois</p>
+    <div class="big" id="r-lost"></div>
+    <p id="r-detail" style="margin:0"></p>
+  </div>
+  <p id="r-now"></p>
+  <h2>Ce que ça changerait</h2>
+  <p id="r-gain"></p>
+  <p class="small" id="r-hyp"></p>
+  <button class="btn" id="to-taste" type="button">Voir ma première relance</button>
+</section>
+
+<section id="s-taste" hidden>
+  <h1 tabindex="-1">Voilà ta première relance, prête.</h1>
+  <p>Copie-la dans ton outil d’e-mails dès maintenant, ou laisse Panier Perdu l’envoyer à ta place.</p>
+  <div class="mail" id="mailtxt">Objet : Tu as oublié quelque chose dans ton panier
+
+Bonjour {prénom},
+
+Tu as laissé {produit} dans ton panier. On l’a gardé de côté pour toi.
+
+Tu peux reprendre là où tu t’étais arrêté(e) : {lien_du_panier}
+
+Une question sur la taille, la livraison ou le produit ? Réponds directement à cet e-mail, je te réponds personnellement.
+
+À très vite,
+{nom_de_ta_boutique}</div>
+  <button class="btn sec" id="copy" type="button">Copier le texte</button>
+  <div class="locked">
+    <span class="lockbadge">Verrouillé</span>
+    <h3>Relance 2, avec code de réduction facultatif</h3>
+    <p class="blur">Objet : Dernière chance pour ton panier. Bonjour {prénom}, ton panier est toujours là, et voici un code pour t’aider à te décider : {code_promo}. Il est valable 48 heures. Reprends ta commande ici : {lien_du_panier}</p>
+    <p class="small" style="margin:0">Incluse dans l’abonnement, envoyée automatiquement quelques jours après la première.</p>
+  </div>
+  <button class="btn" id="to-pay" type="button">Débloquer la suite</button>
+</section>
+
+<section id="s-pay" hidden>
+  <h1 tabindex="-1">Ta première relance est prête. Le reste t’attend.</h1>
+  <p id="p-save"></p>
+  <div class="card offer">
+    <h2 style="margin-bottom:.25rem">Accès anticipé</h2>
+    <div class="big">29 € <span class="small" style="font-family:var(--sans);font-weight:400">/ mois</span></div>
+    <p class="small" style="margin:0">Soit moins de 1 € par jour, par boutique.</p>
+    <ul>
+      <li>Relances illimitées</li>
+      <li>Deux e-mails, espacés et personnalisés</li>
+      <li>Code de réduction facultatif sur le second</li>
+      <li>Compteur du chiffre d’affaires récupéré, en euros</li>
+    </ul>
+    <div class="guarantee"><strong>Satisfait ou remboursé à 100 %.</strong> L’accès s’ouvre dans les 30 jours qui suivent ton paiement. S’il ne s’ouvre pas, ou si tu n’es pas satisfait dans les 30 jours après l’ouverture, écris à <a id="mail-link" href="#"></a> : remboursement sous 5 jours ouvrés, sans justification.</div>
+    <a class="btn pay" href="#">Payer 29 € et réserver mon accès</a>
+    <p class="note">Sans engagement, résiliable à tout moment.</p>
+    <p class="small" style="text-align:center;margin:.5rem 0 0">Paiement sécurisé par Stripe.</p>
+  </div>
+  <h2>Questions fréquentes</h2>
+  <details><summary>Est-ce que ça marche pour ma boutique ?</summary><p>Panier Perdu est conçu pour les boutiques Shopify qui reçoivent quelques dizaines de commandes par mois. WooCommerce viendra ensuite.</p></details>
+  <details><summary>Combien de temps ça me prend ?</summary><p>Quelques minutes pour brancher ta boutique et relire tes deux e-mails. Ensuite, tout tourne sans toi.</p></details>
+  <details><summary>Et si je veux arrêter ?</summary><p>Tu résilies quand tu veux, sans engagement, et la garantie de remboursement s’applique.</p></details>
+  <details><summary>À quoi sert exactement ce que je paie ?</summary><p>À l’envoi des deux relances pour chaque panier abandonné et au suivi de ce qu’elles te rapportent. Tu réserves l’accès anticipé à ce prix de lancement, il s’ouvre sous 30 jours.</p></details>
+</div></section>
+
+</div></main>
+
+<div class="sticky" id="sticky" hidden>
+  <a class="btn pay" href="#">Payer 29 € et réserver mon accès</a>
+  <p class="note">Sans engagement, résiliable à tout moment.</p>
+</div>
+
+<footer><div class="wrap"><a href="/mentions-legales.html">Mentions légales</a><a href="/cgv.html">CGV</a><a href="/confidentialite.html">Confidentialité</a></div></footer>
+
+<script>
+/* À MODIFIER ICI SEULEMENT */
+var LIEN_PAIEMENT = "https://buy.stripe.com/test_28E7sL0Oh6HL1ZQ2vm3Nm00";
+var EMAIL_CONTACT = "TON-EMAIL@EXEMPLE.FR";
+/* FIN */
+
+var PRIX = 29;
+var QUESTIONS = [
+  {t:"Combien de commandes reçois-tu par mois ?", o:[["Moins de 20",15],["20 à 50",35],["50 à 100",75]]},
+  {t:"Quel est ton panier moyen ?", o:[["Moins de 30 €",25],["30 à 60 €",45],["60 à 120 €",90],["Plus de 120 €",150]]},
+  {t:"Que fais-tu aujourd’hui pour les paniers abandonnés ?", o:[["Rien du tout",0],["Je relance à la main, rarement",1],["J’ai essayé un outil, trop cher ou trop compliqué",2]]}
+];
+var rep = [], cur = 0;
+var $ = function(id){return document.getElementById(id)};
+var euro = function(n){return Math.round(n).toLocaleString("fr-FR")+" €"};
+
+function show(id){
+  ["s-q","s-res","s-taste","s-pay"].forEach(function(s){$(s).hidden = (s!==id)});
+  $("sticky").hidden = (id!=="s-pay");
+  $("bar").hidden = (id!=="s-q");
+  window.scrollTo(0,0);
+  var h = document.querySelector("#"+id+" h1"); if(h) h.focus();
+}
+function question(i){
+  cur = i; var q = QUESTIONS[i];
+  $("qtitle").textContent = q.t;
+  $("steptxt").textContent = "Question "+(i+1)+" sur 3";
+  $("barfill").style.width = ((i+1)/3*100)+"%";
+  document.querySelector(".progress").setAttribute("aria-valuenow", i+1);
+  var box = $("qchoices"); box.innerHTML = "";
+  q.o.forEach(function(o){
+    var b = document.createElement("button"); b.type="button"; b.className="choice"; b.textContent=o[0];
+    b.onclick = function(){ rep[i] = o; (i<2) ? question(i+1) : result(); };
+    box.appendChild(b);
+  });
+  $("qback").hidden = (i===0);
+  show("s-q");
+}
+function result(){
+  var orders = rep[0][1], basket = rep[1][1], how = rep[2][1];
+  var carts = Math.round(orders*0.7/0.3*0.5);
+  var lost = carts*basket;
+  var rec = Math.round(carts*0.10*basket);
+  $("r-intro").textContent = "Tu reçois environ "+orders+" commandes par mois, pour un panier moyen d’environ "+basket+" €.";
+  $("r-lost").textContent = euro(lost);
+  $("r-detail").textContent = "Près de 7 paniers sur 10 sont abandonnés. Chez toi, cela représente environ "+carts+" paniers par mois dont tu connais l’e-mail.";
+  $("r-now").textContent = ["Aujourd’hui, tu ne relances rien : tous ces clients repartent sans un mot de ta part.","Aujourd’hui, tu relances à la main, rarement : ça prend du temps et la plupart des paniers passent à la trappe.","Aujourd’hui, les outils existants sont trop chers ou trop compliqués pour ta taille de boutique : résultat, tu ne relances presque rien."][how];
+  $("r-gain").textContent = "Avec deux relances automatiques, si seulement 1 client sur 10 revient, tu récupères environ "+euro(rec)+" par mois. L’abonnement coûte "+PRIX+" €.";
+  $("r-hyp").textContent = "Estimation prudente : 70 % de paniers abandonnés (étude Baymard Institute), seule la moitié avec un e-mail connu, 1 client sur 10 qui revient après relance. Tes résultats réels peuvent être plus bas ou plus hauts.";
+  $("p-save").textContent = "Ton estimation : environ "+euro(rec)+" récupérés par mois, pour "+PRIX+" € d’abonnement.";
+  show("s-res");
+}
+$("qback").onclick = function(){ question(cur-1) };
+$("to-taste").onclick = function(){ show("s-taste") };
+$("to-pay").onclick = function(){ show("s-pay") };
+$("copy").onclick = function(){
+  var t = $("mailtxt").textContent, b = $("copy");
+  function ok(){ b.textContent = "Copié"; setTimeout(function(){b.textContent="Copier le texte"},2000) }
+  try{ navigator.clipboard.writeText(t).then(ok, function(){ b.textContent="Sélectionne le texte pour le copier" }) }
+  catch(e){ b.textContent="Sélectionne le texte pour le copier" }
+};
+Array.prototype.forEach.call(document.querySelectorAll(".pay"), function(a){ a.href = LIEN_PAIEMENT });
+$("mail-link").href = "mailto:"+EMAIL_CONTACT; $("mail-link").textContent = EMAIL_CONTACT;
+question(0);
+</script>
+</body>
+</html>
